@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Открытка 💌</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Сердечки -->
+  <div class="hearts"></div>
+
+  <!-- Экран 1 -->
+  <div class="screen active" id="screen1">
+
+    <div class="envelope">
+      <p>love</p>
+    </div>
+
+    <h2>У меня для тебя письмо...</h2>
+
+    <button class="btn" onclick="nextScreen()">
+      Далее →
+    </button>
+
+  </div>
+
+  <!-- Экран 2 -->
+  <div class="screen" id="screen2">
+
+    <h2>Хочешь открыть? (^-^)</h2>
+
+    <div class="letter">
+      <img src="./open.gif" alt="пони">
+    </div>
+
+    <div class="buttons">
+      <button class="btn" onclick="openLetter()">Открыть</button>
+
+      <button class="btn gray"
+              onmouseenter="runAway(this)"
+              ontouchstart="runAway(this)"
+              onclick="caughtNope()">
+        Не-а
+      </button>
+    </div>
+   </div>
+  
+<!-- Экран 3 -->
+  <div class="screen" id="screen3">
+
+    <h1>💖 Письмо для тебя</h1>
+    <p>
+      Ты как маленький свет в моей жизни! <br>
+      Спасибо за дружбу, тепло и искренность.<br><br>
+      Пусть всё у тебя будет прекрасно!
+    </p> 
+
+  </div>
+
+  <!-- Экран 4 (если нажали "Не-а") -->
+  <div class="screen" id="screen4">
+    <div class="top-heart">💗</div>
+
+    <div class="plea-text">
+      <div>Ну пожалуйста...</div>
+      <div>Давай ещё раз? &gt;◁&lt;</div>
+    </div>
+
+    <!-- GIF/стикер -->
+    <img class="plea-gif" src="./nope.gif" alt="gif">
+
+    <button class="btn" 
+  onclick="tryAgain()">Ещё раз..?</button>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

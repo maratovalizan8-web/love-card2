@@ -1,0 +1,256 @@
+﻿body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Экраны */
+.screen {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Конверт */
+.envelope {
+  width: 220px;
+  height: 130px;
+  background: pink;
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  animation: pop 1s ease;
+}
+
+.envelope p {
+  font-size: 28px;
+  color: white;
+  font-style: italic;
+}
+
+/* Анимация появления */
+@keyframes pop {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Кнопки */
+.btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 25px;
+  background: #d81b60;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn.gray {
+  background: #e0e0e0;
+  color: black;
+}
+
+/* Картинка письма */
+.letter img {
+  width: 220px;
+  border-radius: 15px;
+  margin: 20px 0;
+}
+
+/* Сердечки */
+.hearts span {
+  position: absolute;
+  color: pink;
+  font-size: 18px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+.top-heart{
+  font-size: 34px;
+  margin-bottom: 10px;
+  animation: heartPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes heartPulse{
+  0%,100%{ transform: scale(1); }
+  50%{ transform: scale(1.12); }
+}
+
+.plea-text{
+  font-size: 22px;
+  line-height: 1.35;
+  margin: 10px 0 18px;
+  color: #333;
+}
+
+.plea-gif{
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  margin: 10px 0 18px;
+}
+.plea-gif {
+  width: 160px;
+  margin: 15px 0;
+  object-fit: contain;
+}
+.plea-gif {
+  width: 260px;      /* размер GIF */
+  height: auto;
+  margin: 20px 0;
+  object-fit: contain;
+}
+.open-gif {
+  width: 240px;
+  height: auto;
+  margin: 20px 0;
+  object-fit: contain;
+
+  animation: floatSticker 2s ease-in-out infinite;
+}
+/* Красивый финальный экран только через CSS */
+#screen3 {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 192, 203, 0.25),
+    rgba(255, 255, 255, 1)
+  );
+}
+
+/* Заголовок */
+#screen3 h1 {
+  font-size: 36px;
+  color: #d81b60;
+  margin-bottom: 15px;
+
+  animation: fadeIn 1.2s ease;
+}
+
+/* Текст */
+#screen3 p {
+  font-size: 20px;
+  line-height: 1.7;
+  color: #333;
+
+  background: rgba(255, 255, 255, 0.7);
+  padding: 20px 25px;
+  border-radius: 20px;
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+
+  animation: fadeUp 1.4s ease;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ====== Адаптив / общий контейнер ====== */
+.screen {
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+h1, h2, p {
+  max-width: 520px;
+}
+
+.letter img,
+.open-gif,
+.main-gif,
+.plea-gif {
+  max-width: 80vw;
+  height: auto;
+}
+
+/* Конверт не должен вылазить за экран */
+.envelope {
+  width: min(220px, 80vw);
+  height: min(130px, 48vw);
+}
+
+/* Кнопки нормально переносятся */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn {
+  max-width: 90vw;
+}
+
+/* ====== Телефон: до 480px ====== */
+@media (max-width: 480px) {
+  h1 { font-size: 30px; }
+  h2 { font-size: 22px; }
+  p  { font-size: 18px; }
+
+  .btn {
+    font-size: 16px;
+    padding: 12px 26px;
+  }
+
+  .open-gif { width: 220px; }
+  .main-gif { width: 120px; }
+  .plea-gif { width: 240px; }
+
+  /* На телефоне кнопка "Не-а" с absolute может улетать — ограничим */
+  .nope-btn {
+    touch-action: manipulation;
+  }
+}
+
+/* ====== Очень маленькие экраны: до 360px ====== */
+@media (max-width: 360px) {
+  h1 { font-size: 26px; }
+  p  { font-size: 16px; }
+
+  .open-gif { width: 200px; }
+  .plea-gif { width: 210px; }
+}
